@@ -1,0 +1,60 @@
+/* Token Ledger's page: the hero total, charts, the window gauge, model mix, budgets meters and the Wrapped card stage, on the kit's colour tokens. */
+.tl-view { display: grid; gap: 16px; min-width: 0; }
+.tl-loading { display: flex; gap: 10px; align-items: center; color: var(--ink-3); padding: 24px; }
+.tl-note { padding: 8px 12px; border-radius: var(--r); background: color-mix(in srgb, var(--s-run) 12%, transparent); border: 1px solid color-mix(in srgb, var(--s-run) 35%, transparent); color: var(--ink); }
+.tl-hero { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 20px;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+              radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--c-purple) 18%, transparent), transparent 60%), var(--bg-2); }
+.tl-hero__main { display: grid; gap: 2px; }
+.tl-hero__main span { color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.tl-hero__main b { font-size: 44px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tl-hero__main small { color: var(--ink-3); font-size: 12.5px; }
+.tl-hero__stats { display: flex; flex-wrap: wrap; gap: 22px; }
+.tl-hero__stats .k-stat b { font-size: 18px; }
+.tl-two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.tl-chart { position: relative; }
+.tl-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.tl-grid { stroke: var(--line); stroke-width: 1; }
+.tl-base { stroke: var(--line-2); stroke-width: 1; }
+.tl-axis { fill: var(--ink-3); font-size: 11px; font-family: var(--ui); }
+.tl-bar { fill: var(--accent); }
+.tl-chart svg:hover .tl-bar { opacity: .75; }
+.tl-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.tl-dot { fill: var(--accent); stroke: var(--bg-2); stroke-width: 2; }
+.tl-tip { position: absolute; pointer-events: none; z-index: 3; background: var(--bg-4); border: 1px solid var(--line-2); border-radius: var(--r); padding: 6px 9px; font-size: 12px; box-shadow: 0 6px 20px #0005; white-space: nowrap; }
+.tl-tip div { color: var(--ink-2); }
+.tl-burn { display: grid; gap: 6px; }
+.tl-gauge-wrap { display: flex; justify-content: center; }
+.tl-gauge { width: min(280px, 100%); height: auto; }
+.tl-gauge__track { fill: none; stroke: var(--bg-4); stroke-width: 16; stroke-linecap: round; }
+.tl-gauge__fill { fill: none; stroke: var(--accent); stroke-width: 16; stroke-linecap: round; }
+.tl-gauge__big { fill: var(--ink); font-size: 30px; font-weight: 700; font-family: var(--ui); }
+.tl-gauge__sub { fill: var(--ink-3); font-size: 12px; font-family: var(--ui); }
+.tl-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; }
+.tl-kv div { display: grid; }
+.tl-kv span { color: var(--ink-3); font-size: 11.5px; }
+.tl-kv b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tl-stack { display: flex; gap: 2px; height: 14px; border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+.tl-stack i { display: block; height: 100%; min-width: 2px; }
+.tl-legend { display: grid; gap: 6px; }
+.tl-legend div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.tl-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.tl-legend b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tl-legend .k-muted { width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+.k-card { position: relative; }
+.tl-share { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.tl-share .k-bar { width: 80px; }
+.tl-share span { width: 34px; }
+.tl-budget { display: grid; gap: 10px; }
+.tl-budget__nums b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.tl-meter { position: relative; height: 10px; border-radius: 5px; background: var(--bg-4); overflow: visible; }
+.tl-meter i { display: block; height: 100%; border-radius: 5px; background: var(--s-pass); transition: width .3s; }
+.tl-meter.is-warn i { background: var(--s-run); }
+.tl-meter.is-bad i { background: var(--s-fail); }
+.tl-meter u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink-3); }
+.tl-card-stage { display: flex; justify-content: center; padding: 12px 0; }
+.tl-card { width: min(540px, 100%); border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px #0007; }
+.tl-card svg { width: 100%; height: auto; display: block; }
+.tl-session { display: grid; gap: 10px; }
+.k-sheet__box { width: min(860px, 100%); }
+@media (max-width: 700px) { .tl-hero__main b { font-size: 34px; } .tl-hero__stats { gap: 14px; } }

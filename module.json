@@ -1,0 +1,26 @@
+{
+  "manifest": 1,
+  "id": "token-ledger",
+  "name": "Token Ledger",
+  "version": "0.1.0",
+  "description": "See what your coding agents (Claude Code, Codex) cost you, where and when: spend by day, model, project and session from their local logs, burn rate against the 5-hour window, budgets with alerts, savings tips, and a shareable Agent Wrapped card. Reads only; nothing leaves your PC.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-token-ledger",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "claude_dir", "label": "Claude Code logs", "default": "~/.claude/projects", "help": "Folder with Claude Code's session logs (*.jsonl, read in all subfolders). Several folders: separate them with ;"},
+    {"key": "codex_dir", "label": "Codex logs", "default": "~/.codex/sessions", "help": "Folder with Codex's rollout-*.jsonl session logs. Several folders: separate them with ;"},
+    {"key": "price_file", "label": "Price table", "default": "", "help": "A JSON price table of your own (USD per million tokens), in the format of app/prices.json. Empty: the built-in list prices."},
+    {"key": "refresh_minutes", "label": "Re-read every (minutes)", "type": "number", "default": "3", "help": "How often it reads new log lines in the background and checks the budgets."},
+    {"key": "spike_factor", "label": "Spike factor", "type": "number", "default": "3", "help": "spend_spike fires when the last hour costs this many times your usual active hour."},
+    {"key": "spike_min_usd", "label": "Spike minimum (USD)", "type": "number", "default": "2", "help": "An hour must cost at least this much to count as a spike."}
+  ],
+  "events": [
+    {"type": "budget_warning", "about": "Today's or this month's spend passed 80% of its budget (key: daily or monthly; text: spend and budget)."},
+    {"type": "budget_exceeded", "about": "Today's or this month's spend passed its budget (key: daily or monthly; text: spend and budget)."},
+    {"type": "spend_spike", "about": "The last hour cost far more than a usual active hour (text: the hour's spend, the usual and the top model)."}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "unit": "per million tokens",
+  "note": "List API prices. Model ids match by prefix after date suffixes and [1m] are taken off; the longest match wins. cache_write_5m and cache_write_1h are multipliers of the input price unless a model gives its own. A model may add long_context: above that many prompt tokens its input and output prices change.",
+  "cache_write_5m": 1.25,
+  "cache_write_1h": 2.0,
+  "models": {
+    "claude-fable-5-2": {"input": 8, "output": 40, "cache_read": 0.20},
+    "claude-fable-5-1": {"input": 10, "output": 50, "cache_read": 0.25},
+    "claude-fable-5": {"input": 10, "output": 50, "cache_read": 1.00},
+    "claude-mythos-5-2": {"input": 8, "output": 40, "cache_read": 0.20},
+    "claude-opus-5-5": {"input": 4, "output": 20, "cache_read": 0.20},
+    "claude-opus-5": {"input": 5, "output": 25, "cache_read": 0.50},
+    "claude-opus-4-8": {"input": 5, "output": 25, "cache_read": 0.50},
+    "claude-opus-4-7": {"input": 5, "output": 25, "cache_read": 0.50},
+    "claude-opus-4-6": {"input": 5, "output": 25, "cache_read": 0.50},
+    "claude-sonnet-5-5": {"input": 2, "output": 10, "cache_read": 0.10},
+    "claude-sonnet-5": {"input": 2, "output": 10, "cache_read": 0.20},
+    "claude-sonnet-4-6": {"input": 3, "output": 15, "cache_read": 0.30},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01,
+                         "long_context": {"above": 100000, "input": 0.50, "output": 2.50}},
+    "claude-haiku-4-5": {"input": 1, "output": 5, "cache_read": 0.10}
+  }
+}
