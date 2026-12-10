@@ -7,6 +7,8 @@
   const PERIODS = [['today', 'Today'], ['week', 'Last 7 days'], ['month', 'This month'], ['last_month', 'Last month'], ['year', 'This year'], ['all', 'All time']];
   const state = { period: localStorage.getItem('tl-period') || 'month', tab: 'dash', svg: '', cardPeriod: 'month' };
   const NS = 'http://www.w3.org/2000/svg';
+  const deep = /^#(\w+):(\w+)$/.exec(location.hash); // #dash:all or #wrapped:week opens a tab on a period
+  if (deep && PERIODS.some(([v]) => v === deep[2])) { state.period = state.cardPeriod = deep[2]; history.replaceState(null, '', '#' + deep[1]); }
 
   const usd = (v) => { v = Number(v || 0); if (v > 0 && v < 0.01) return '<$0.01'; return '$' + v.toLocaleString(undefined, { minimumFractionDigits: v >= 10000 ? 0 : 2, maximumFractionDigits: v >= 10000 ? 0 : 2 }); };
   const tok = (n) => { n = Number(n || 0); for (const [s, u] of [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (n >= s) { const v = n / s; return (v < 100 ? v.toFixed(1).replace(/\.0$/, '') : v.toFixed(0)) + u; } return String(Math.round(n)); };
